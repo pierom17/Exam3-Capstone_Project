@@ -1,0 +1,10 @@
+This is my Assignment Scheduler in java
+
+When thinking of ideas for a Capstone Project, option 2 caught my attention. I struggle with time managment having commitments that take time and big goals. As more opportunities come my way as blessings, I have struggled to keep everything in place. So for my project, I dediced to create a scheduler where I can list my assignments, their courses, and depending on the due date and the time they will take, the scheduler assigns a priority to each.
+For this, I use a Max-Heap data structure which is internally stored using an ArrayList. I choose to use an ArrayLists over queues of Linkedlists because I wanted to access the index so the scheduler can move the assignments depending on the priority, especially since I am using a Heap. This way, the root of the heap always has the highest priority assignment.
+The main operations the scheduler does is adding assignments, removing the one with the highest priority, and peeking at the next assignment to complete.
+When you insert a new assignment, it goes to the end of the ArrayList. Then the program restores the heap property using the bubble-up method, which compares the new assignment with its parent and swaps them if necessary. The bubble-up process takes O(logn) time in worst case scenario, and the height of the heap grows logarithmically aroung n, so adding an assingment will have the same time complexity.
+Completing and assignment removes it from the root of the heap. The last element of the heap turns into the root the heap is restored with the bubble down method. This may take time to travel through all the levels so the time complexity will be O(log n).
+Peeking the next assignment is a O(1) method since the root of the heap has the highest priority assignment and we know that is at index 0.
+The formula to determine priority I'm using is: (7 - due date) + Time to completion in hours
+I choose 7 because of the days of the week and since the hours is a double variable, you can input decimal time values.
